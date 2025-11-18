@@ -1,0 +1,103 @@
+'use client'
+
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+
+type Language = 'en' | 'th' | 'ar'
+
+interface LanguageContextType {
+  language: Language
+  setLanguage: (lang: Language) => void
+  t: (key: string) => string
+  isRTL: boolean
+}
+
+const translations = {
+  en: {
+    title: 'Quran Memorization Tracker',
+    description: 'Click the first ayah, then click the last ayah to select a range for memorization.',
+    totalAyahs: 'Total Ayahs',
+    memorized: 'Memorized',
+    progress: 'Progress',
+    surah: 'Surah',
+    ayahs: 'ayahs',
+    firstAyahSelected: 'First ayah selected',
+    clickSecondAyah: 'Click second ayah to complete selection',
+    rangeSelected: 'Range selected',
+    memorizeButton: 'Memorize',
+    unmemorizeButton: 'Unmemorize',
+    cancelButton: 'Cancel',
+    language: 'Language'
+  },
+  th: {
+    title: 'เครื่องมือติดตามการท่องจำอัลกุรอาน',
+    description: 'คลิกอายะฮ์แรกและอายะฮ์สุดท้ายเพื่อเลือกช่วงที่ต้องการท่องจำ',
+    totalAyahs: 'อายะฮ์ทั้งหมด',
+    memorized: 'ท่องจำแล้ว',
+    progress: 'ความคืบหน้า',
+    surah: 'สุราห์',
+    ayahs: 'อายะฮ์',
+    firstAyahSelected: 'เลือกอายะฮ์แรกแล้ว',
+    clickSecondAyah: 'คลิกอายะฮ์ที่สองเพื่อเลือกให้ครบช่วง',
+    rangeSelected: 'เลือกช่วงแล้ว',
+    memorizeButton: 'ท่องจำ',
+    unmemorizeButton: 'ยกเลิกการท่องจำ',
+    cancelButton: 'ยกเลิก',
+    language: 'ภาษา'
+  },
+  ar: {
+    title: 'متتبع حفظ القرآن',
+    description: 'انقر على الآية الأولى ثم انقر على الآية الأخيرة لتحديد نطاق للحفظ',
+    totalAyahs: 'إجمالي الآيات',
+    memorized: 'محفوظ',
+    progress: 'التقدم',
+    surah: 'سورة',
+    ayahs: 'آيات',
+    firstAyahSelected: 'تم تحديد الآية الأولى',
+    clickSecondAyah: 'انقر على الآية الثانية لإكمال التحديد',
+    rangeSelected: 'تم تحديد النطاق',
+    memorizeButton: 'حفظ',
+    unmemorizeButton: 'إلغاء الحفظ',
+    cancelButton: 'إلغاء',
+    language: 'اللغة'
+  }
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguageState] = useState<Language>('en')
+
+  useEffect(() => {
+    const savedLanguage = localStorage.getItem('quran-language') as Language
+    if (savedLanguage && ['en', 'th', 'ar'].includes(savedLanguage)) {
+      setLanguageState(savedLanguage)
+    }
+  }, [])
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang)
+    localStorage.setItem('quran-language', lang)
+  }
+
+  const t = (key: string): string => {
+    return translations[language]?.[key as keyof typeof translations[typeof language]] || key
+  }
+
+  const isRTL = language === 'ar'
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t, isRTL }}>
+      <div dir={isRTL ? 'rtl' : 'ltr'}>
+        {children}
+      </div>
+    </LanguageContext.Provider>
+  )
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext)
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider')
+  }
+  return context
+}

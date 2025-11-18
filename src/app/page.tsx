@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
+import { LanguageSelector } from './components/LanguageSelector'
 
 const TOTAL_AYAHS = 6236
 const MOBILE_COLUMNS = 10
@@ -132,12 +134,13 @@ const SURAH_INFO = [
   { name: "An-Nas", ayahs: 6 }
 ]
 
-export default function Home() {
+function HomePage() {
   const [memorizedAyahs, setMemorizedAyahs] = useState<MemorizedAyahs>({})
   const [selectionRange, setSelectionRange] = useState<SelectionRange>({ start: null, end: null })
   const [showFloatingConfirm, setShowFloatingConfirm] = useState(false)
   const [columns, setColumns] = useState(MOBILE_COLUMNS)
   const containerRef = useRef<HTMLDivElement>(null)
+  const { t } = useLanguage()
 
   useEffect(() => {
     const updateColumns = () => {
@@ -255,18 +258,21 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <header className="text-center mb-12 animate-fade-in">
           <div className="mb-8">
+            <div className="flex justify-center mb-4">
+              <LanguageSelector />
+            </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600 mb-4">
-              Quran Memorization Tracker
+              {t('title')}
             </h1>
             <p className="text-lg sm:text-xl text-secondary-600 max-w-2xl mx-auto mb-6">
-              Click the first ayah, then click the last ayah to select a range for memorization.
+              {t('description')}
             </p>
             
             {selectionRange.start !== null && (
               <div className="text-sm text-secondary-600 mb-4">
                 {selectionRange.end === null
-                  ? `First ayah selected (${selectionRange.start}). Click second ayah to complete selection.`
-                  : `Range selected: ${Math.min(selectionRange.start, selectionRange.end)} - ${Math.max(selectionRange.start, selectionRange.end)} (${getSelectedAyahs().length} ayahs)`
+                  ? `${t('firstAyahSelected')} (${selectionRange.start}). ${t('clickSecondAyah')}.`
+                  : `${t('rangeSelected')}: ${Math.min(selectionRange.start, selectionRange.end)} - ${Math.max(selectionRange.start, selectionRange.end)} (${getSelectedAyahs().length} ${t('ayahs')})`
                 }
               </div>
             )}
@@ -276,15 +282,15 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary-600 mb-1">{TOTAL_AYAHS.toLocaleString()}</div>
-                <div className="text-sm text-secondary-500">Total Ayahs</div>
+                <div className="text-sm text-secondary-500">{t('totalAyahs')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-accent-600 mb-1">{totalMemorized.toLocaleString()}</div>
-                <div className="text-sm text-secondary-500">Memorized</div>
+                <div className="text-sm text-secondary-500">{t('memorized')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-secondary-700 mb-1">{progressPercentage}%</div>
-                <div className="text-sm text-secondary-500">Progress</div>
+                <div className="text-sm text-secondary-500">{t('progress')}</div>
               </div>
             </div>
             
@@ -306,11 +312,11 @@ export default function Home() {
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl sm:text-2xl font-bold text-secondary-800">
-                  <span className="text-primary-600">Surah {surahIndex + 1}.</span> {surah.name}
+                  <span className="text-primary-600">{t('surah')} {surahIndex + 1}.</span> {surah.name}
                 </h2>
                 <div className="flex items-center gap-4">
                   <span className="text-sm text-secondary-500">
-                    {surah.ayahs} ayahs
+                    {surah.ayahs} {t('ayahs')}
                   </span>
                   <div className="h-2 w-2 bg-primary-400 rounded-full animate-pulse" />
                 </div>
@@ -370,19 +376,19 @@ export default function Home() {
                   onClick={applyUnmemorize}
                   className="px-4 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
                 >
-                  Unmemorize ({getSelectedAyahs().length})
+                  {t('unmemorizeButton')} ({getSelectedAyahs().length})
                 </button>
                 <button
                   onClick={applyMemorize}
                   className="px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
                 >
-                  Memorize ({getSelectedAyahs().length})
+                  {t('memorizeButton')} ({getSelectedAyahs().length})
                 </button>
                 <button
                   onClick={clearSelection}
                   className="px-4 py-3 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm"
                 >
-                  Cancel
+                  {t('cancelButton')}
                 </button>
               </div>
             </div>
@@ -390,5 +396,13 @@ export default function Home() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function Home() {
+  return (
+    <LanguageProvider>
+      <HomePage />
+    </LanguageProvider>
   )
 }
