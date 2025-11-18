@@ -263,23 +263,23 @@ function HomePage() {
                 className="fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
                 onClick={clearSelection}
               />
-              <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 animate-slide-up">
-                <div className="bg-white rounded-2xl shadow-medium p-4 flex items-center gap-3">
+              <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up sm:bottom-8 sm:left-1/2 sm:transform sm:-translate-x-1/2 sm:max-w-md">
+                <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-medium p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-4 sm:max-w-md mx-auto">
                   <button
                     onClick={applyUnmemorize}
-                    className="px-4 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                    className="flex-1 px-3 py-4 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base min-w-0"
                   >
                     {t('unmemorizeButton')} ({getSelectedAyahs().length})
                   </button>
                   <button
                     onClick={applyMemorize}
-                    className="px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                    className="flex-1 px-3 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base min-w-0"
                   >
                     {t('memorizeButton')} ({getSelectedAyahs().length})
                   </button>
                   <button
                     onClick={clearSelection}
-                    className="px-4 py-3 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm"
+                    className="px-4 py-4 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm sm:text-base sm:px-6"
                   >
                     {t('cancelButton')}
                   </button>
