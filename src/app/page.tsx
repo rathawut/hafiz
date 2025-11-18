@@ -264,22 +264,22 @@ function HomePage() {
                 onClick={clearSelection}
               />
               <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up sm:bottom-8 sm:left-1/2 sm:transform sm:-translate-x-1/2 sm:max-w-md">
-                <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-medium p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-4 sm:max-w-md mx-auto">
+                <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-medium p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-4 sm:max-w-md mx-auto sm:flex-wrap sm:flex-nowrap">
                   <button
                     onClick={applyUnmemorize}
-                    className="flex-1 px-3 py-4 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base min-w-0"
+                    className="w-full sm:w-auto sm:flex-1 px-3 py-4 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base sm:min-w-[120px]"
                   >
                     {t('unmemorizeButton')} ({getSelectedAyahs().length})
                   </button>
                   <button
                     onClick={applyMemorize}
-                    className="flex-1 px-3 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base min-w-0"
+                    className="w-full sm:w-auto sm:flex-1 px-3 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm sm:text-base sm:min-w-[120px]"
                   >
                     {t('memorizeButton')} ({getSelectedAyahs().length})
                   </button>
                   <button
                     onClick={clearSelection}
-                    className="px-4 py-4 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm sm:text-base sm:px-6"
+                    className="w-full sm:w-auto px-4 py-4 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm sm:text-base sm:px-6 sm:min-w-[100px]"
                   >
                     {t('cancelButton')}
                   </button>
