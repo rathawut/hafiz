@@ -71,18 +71,25 @@ function HomePage() {
     } else if (selectionRange.end === null) {
       // Second selection - complete the range
       if (globalAyahNumber === selectionRange.start) {
-        // Clicked same ayah - clear selection
-        setSelectionRange({ start: null, end: null })
-        setShowFloatingConfirm(false)
+        // Clicked same ayah - treat as single ayah selection
+        setSelectionRange({ start: globalAyahNumber, end: globalAyahNumber })
+        setShowFloatingConfirm(true)
       } else {
         // Complete the range
         setSelectionRange({ ...selectionRange, end: globalAyahNumber })
         setShowFloatingConfirm(true)
       }
     } else {
-      // Already have complete range - start new selection
-      setSelectionRange({ start: globalAyahNumber, end: null })
-      setShowFloatingConfirm(false)
+      // Already have complete range - if clicking same ayah, clear it, otherwise start new selection
+      if (globalAyahNumber === selectionRange.start || globalAyahNumber === selectionRange.end) {
+        // Clicking one of the selected ayahs - clear selection
+        setSelectionRange({ start: null, end: null })
+        setShowFloatingConfirm(false)
+      } else {
+        // Start new selection
+        setSelectionRange({ start: globalAyahNumber, end: null })
+        setShowFloatingConfirm(false)
+      }
     }
   }
 
