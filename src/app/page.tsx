@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 
 const TOTAL_AYAHS = 6236
-const COLUMNS = 25
+const MOBILE_COLUMNS = 10
+const DESKTOP_COLUMNS = 20
 
 interface MemorizedAyahs {
   [key: number]: boolean
@@ -140,7 +141,18 @@ export default function Home() {
   const [isDragging, setIsDragging] = useState(false)
   const [dragStart, setDragStart] = useState<number | null>(null)
   const [dragEnd, setDragEnd] = useState<number | null>(null)
+  const [columns, setColumns] = useState(MOBILE_COLUMNS)
   const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const updateColumns = () => {
+      setColumns(window.innerWidth >= 768 ? DESKTOP_COLUMNS : MOBILE_COLUMNS)
+    }
+
+    updateColumns()
+    window.addEventListener('resize', updateColumns)
+    return () => window.removeEventListener('resize', updateColumns)
+  }, [])
 
   useEffect(() => {
     const stored = localStorage.getItem('memorizedAyahs')
@@ -366,10 +378,10 @@ export default function Home() {
               </div>
               
               <div className="space-y-2">
-                {Array.from({ length: Math.ceil(surah.ayahs / COLUMNS) }, (_, rowIndex) => (
+                {Array.from({ length: Math.ceil(surah.ayahs / columns) }, (_, rowIndex) => (
                   <div key={rowIndex} className="ayah-grid">
-                    {Array.from({ length: Math.min(COLUMNS, surah.ayahs - rowIndex * COLUMNS) }, (_, colIndex) => {
-                      const ayahInSurah = rowIndex * COLUMNS + colIndex + 1
+                    {Array.from({ length: Math.min(columns, surah.ayahs - rowIndex * columns) }, (_, colIndex) => {
+                      const ayahInSurah = rowIndex * columns + colIndex + 1
                       const globalAyahNumber = getGlobalAyahNumber(surahIndex, ayahInSurah)
                       const isMemorized = memorizedAyahs[globalAyahNumber]
                       const isSelected = isAyahSelected(globalAyahNumber)
