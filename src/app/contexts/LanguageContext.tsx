@@ -13,7 +13,7 @@ interface LanguageContextType {
 
 const translations = {
   en: {
-    title: 'Quran Memorization Tracker',
+    title: 'Hafiz: Quran Memorization Tracker',
     description: 'Click the first ayah, then click the last ayah to select a range for memorization.',
     totalAyahs: 'Total Ayahs',
     memorized: 'Memorized',
@@ -29,7 +29,7 @@ const translations = {
     language: 'Language'
   },
   th: {
-    title: 'เครื่องมือติดตามการท่องจำอัลกุรอาน',
+    title: 'ฮาฟิซ: เครื่องมือติดตามการท่องจำอัลกุรอาน',
     description: 'คลิกอายะฮ์แรกและอายะฮ์สุดท้ายเพื่อเลือกช่วงที่ต้องการท่องจำ',
     totalAyahs: 'อายะฮ์ทั้งหมด',
     memorized: 'ท่องจำแล้ว',
@@ -45,7 +45,7 @@ const translations = {
     language: 'ภาษา'
   },
   ar: {
-    title: 'متتبع حفظ القرآن الكريم',
+    title: 'حافظ: متتبع حفظ القرآن الكريم',
     description: 'اضغط على الآية الأولى ثم اضغط على الآية الأخيرة لتحديد النطاق للحفظ',
     totalAyahs: 'مجموع الآيات',
     memorized: 'محفوظ',
