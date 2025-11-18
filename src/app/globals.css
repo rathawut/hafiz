@@ -24,7 +24,16 @@
   }
   
   .ayah-cell {
-    @apply w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
+    @apply w-10 h-10 sm:w-10 sm:h-10 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  @media (hover: none) {
+    .ayah-cell:active {
+      transform: scale(0.95);
+    }
   }
   
   .ayah-cell-memorized {

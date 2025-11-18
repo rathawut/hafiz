@@ -173,16 +173,26 @@ export default function Home() {
   }, [selectionRange])
 
   const selectAyah = (globalAyahNumber: number) => {
+    // Prevent double taps on mobile
+    event?.preventDefault()
+    
     if (selectionRange.start === null) {
+      // First selection
       setSelectionRange({ start: globalAyahNumber, end: null })
+      setShowFloatingConfirm(false)
     } else if (selectionRange.end === null) {
+      // Second selection - complete the range
       if (globalAyahNumber === selectionRange.start) {
+        // Clicked same ayah - clear selection
         setSelectionRange({ start: null, end: null })
+        setShowFloatingConfirm(false)
       } else {
+        // Complete the range
         setSelectionRange({ ...selectionRange, end: globalAyahNumber })
         setShowFloatingConfirm(true)
       }
     } else {
+      // Already have complete range - start new selection
       setSelectionRange({ start: globalAyahNumber, end: null })
       setShowFloatingConfirm(false)
     }
@@ -224,8 +234,14 @@ export default function Home() {
   }
 
   const isAyahSelected = (globalAyahNumber: number) => {
-    if (!selectionRange.start || !selectionRange.end) return false
+    if (!selectionRange.start) return false
     
+    if (!selectionRange.end) {
+      // Only first ayah selected
+      return globalAyahNumber === selectionRange.start
+    }
+    
+    // Range selected
     const start = Math.min(selectionRange.start, selectionRange.end)
     const end = Math.max(selectionRange.start, selectionRange.end)
     return globalAyahNumber >= start && globalAyahNumber <= end
