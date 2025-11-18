@@ -13,33 +13,33 @@
   .ayah-grid {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 2px;
+    gap: 0.25x;
   }
-  
+
   @media (min-width: 768px) {
     .ayah-grid {
       grid-template-columns: repeat(20, minmax(0, 1fr));
       gap: 4px;
     }
   }
-  
+
   .ayah-cell {
     @apply w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
     touch-action: manipulation;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
-  
+
   @media (hover: none) {
     .ayah-cell:active {
       transform: scale(0.95);
     }
   }
-  
+
   .ayah-cell-memorized {
     @apply bg-gradient-to-br from-primary-500 to-primary-600 text-white shadow-soft hover:from-primary-600 hover:to-primary-700;
   }
-  
+
   .ayah-cell-unmemorized {
     @apply bg-secondary-100 text-secondary-600 hover:bg-secondary-200 border border-secondary-200;
   }
