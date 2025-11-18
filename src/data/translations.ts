@@ -115,14 +115,14 @@ export const translations: Record<'en' | 'th' | 'ar', Translation> = {
   th: {
     // Main UI - Improved Thai translations
     title: 'เครื่องมือติดตามการท่องจำอัลกุรอาน',
-    description: 'คลิกโองการแรก จากนั้นคลิกโองการสุดท้ายเพื่อเลือกช่วงสำหรับการท่องจำ',
-    totalAyahs: 'โองการทั้งหมด',
+    description: 'คลิกอายะฮ์แรก จากนั้นคลิกอายะฮ์สุดท้ายเพื่อเลือกช่วงสำหรับการท่องจำ',
+    totalAyahs: 'อายะฮ์ทั้งหมด',
     memorized: 'ท่องจำแล้ว',
     progress: 'ความคืบหน้า',
-    surah: 'บท',
-    ayahs: 'โองการ',
-    firstAyahSelected: 'เลือกโองการแรกแล้ว',
-    clickSecondAyah: 'คลิกโองการที่สองเพื่อครบช่วง',
+    surah: 'ซูเราะฮ์',
+    ayahs: 'อายะฮ์',
+    firstAyahSelected: 'เลือกอายะฮ์แรกแล้ว',
+    clickSecondAyah: 'คลิกอายะฮ์ที่สองเพื่อครบช่วง',
     rangeSelected: 'เลือกช่วงแล้ว',
     memorizeButton: 'ท่องจำ',
     unmemorizeButton: 'ยกเลิกการท่องจำ',
@@ -130,17 +130,17 @@ export const translations: Record<'en' | 'th' | 'ar', Translation> = {
     language: 'ภาษา',
     
     // Selection and Navigation
-    selectSurah: 'เลือกบท',
-    searchSurah: 'ค้นหาบท...',
+    selectSurah: 'เลือกซูเราะฮ์',
+    searchSurah: 'ค้นหาซูเราะฮ์...',
     noResults: 'ไม่พบผลลัพธ์',
     
     // Surah Properties
     meccan: 'มักกะหฺ',
     medinan: 'มะดีนะฮฺ',
-    revelationPlace: 'สถานที่ลงโองการ',
+    revelationPlace: 'สถานที่ประทาน',
     
     // Ayah and Counting
-    ayah: 'โองการ',
+    ayah: 'อายะฮ์',
     of: 'จาก',
     
     // Quran Divisions
@@ -150,8 +150,8 @@ export const translations: Record<'en' | 'th' | 'ar', Translation> = {
     
     // Statistics
     statistics: 'สถิติ',
-    totalSurahs: 'บททั้งหมด',
-    completedSurahs: 'บทที่ท่องจำแล้ว',
+    totalSurahs: 'ซูเราะฮ์ทั้งหมด',
+    completedSurahs: 'ซูเราะฮ์ที่ท่องจำแล้ว',
     streakDays: 'จำนวนวันต่อเนื่อง',
     lastMemorized: 'ท่องจำล่าสุด',
     
