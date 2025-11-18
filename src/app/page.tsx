@@ -134,13 +134,8 @@ const SURAH_INFO = [
 
 export default function Home() {
   const [memorizedAyahs, setMemorizedAyahs] = useState<MemorizedAyahs>({})
-  const [isSelecting, setIsSelecting] = useState(false)
   const [selectionRange, setSelectionRange] = useState<SelectionRange>({ start: null, end: null })
-  const [showConfirmDialog, setShowConfirmDialog] = useState(false)
-  const [pendingAction, setPendingAction] = useState<'memorize' | 'unmemorize' | null>(null)
-  const [isDragging, setIsDragging] = useState(false)
-  const [dragStart, setDragStart] = useState<number | null>(null)
-  const [dragEnd, setDragEnd] = useState<number | null>(null)
+  const [showFloatingConfirm, setShowFloatingConfirm] = useState(false)
   const [columns, setColumns] = useState(MOBILE_COLUMNS)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -177,14 +172,7 @@ export default function Home() {
     return Array.from({ length: end - start + 1 }, (_, i) => start + i)
   }, [selectionRange])
 
-  const toggleAyah = (globalAyahNumber: number) => {
-    if (!isSelecting) {
-      const updated = { ...memorizedAyahs, [globalAyahNumber]: !memorizedAyahs[globalAyahNumber] }
-      setMemorizedAyahs(updated)
-      localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
-      return
-    }
-
+  const selectAyah = (globalAyahNumber: number) => {
     if (selectionRange.start === null) {
       setSelectionRange({ start: globalAyahNumber, end: null })
     } else if (selectionRange.end === null) {
@@ -192,82 +180,55 @@ export default function Home() {
         setSelectionRange({ start: null, end: null })
       } else {
         setSelectionRange({ ...selectionRange, end: globalAyahNumber })
+        setShowFloatingConfirm(true)
       }
     } else {
       setSelectionRange({ start: globalAyahNumber, end: null })
+      setShowFloatingConfirm(false)
     }
   }
 
-  const handleMouseDown = (globalAyahNumber: number) => {
-    if (!isSelecting) return
-    setIsDragging(true)
-    setDragStart(globalAyahNumber)
-    setDragEnd(globalAyahNumber)
-  }
-
-  const handleMouseEnter = (globalAyahNumber: number) => {
-    if (!isDragging || !isSelecting) return
-    setDragEnd(globalAyahNumber)
-  }
-
-  const handleMouseUp = () => {
-    if (!isDragging || !isSelecting) return
-    setIsDragging(false)
-    if (dragStart !== null && dragEnd !== null) {
-      setSelectionRange({ start: dragStart, end: dragEnd })
-    }
-    setDragStart(null)
-    setDragEnd(null)
-  }
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => handleMouseUp()
-    document.addEventListener('mouseup', handleGlobalMouseUp)
-    return () => document.removeEventListener('mouseup', handleGlobalMouseUp)
-  }, [isDragging, dragStart, dragEnd, isSelecting])
-
-  const confirmSelection = (action: 'memorize' | 'unmemorize') => {
-    setPendingAction(action)
-    setShowConfirmDialog(true)
-  }
-
-  const applySelection = () => {
+  const applyMemorize = () => {
     const selectedAyahs = getSelectedAyahs()
     if (selectedAyahs.length === 0) return
 
     const updated = { ...memorizedAyahs }
     selectedAyahs.forEach(ayah => {
-      updated[ayah] = pendingAction === 'memorize'
+      updated[ayah] = true
     })
     
     setMemorizedAyahs(updated)
     localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
-    setShowConfirmDialog(false)
-    setPendingAction(null)
     setSelectionRange({ start: null, end: null })
+    setShowFloatingConfirm(false)
   }
 
-  const cancelSelection = () => {
-    setShowConfirmDialog(false)
-    setPendingAction(null)
+  const applyUnmemorize = () => {
+    const selectedAyahs = getSelectedAyahs()
+    if (selectedAyahs.length === 0) return
+
+    const updated = { ...memorizedAyahs }
+    selectedAyahs.forEach(ayah => {
+      updated[ayah] = false
+    })
+    
+    setMemorizedAyahs(updated)
+    localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
+    setSelectionRange({ start: null, end: null })
+    setShowFloatingConfirm(false)
   }
 
   const clearSelection = () => {
     setSelectionRange({ start: null, end: null })
-  }
-
-  const getSelectedAyahsInCurrentRange = () => {
-    if (isDragging && dragStart !== null && dragEnd !== null) {
-      const start = Math.min(dragStart, dragEnd)
-      const end = Math.max(dragStart, dragEnd)
-      return Array.from({ length: end - start + 1 }, (_, i) => start + i)
-    }
-    return getSelectedAyahs()
+    setShowFloatingConfirm(false)
   }
 
   const isAyahSelected = (globalAyahNumber: number) => {
-    const selectedAyahs = getSelectedAyahsInCurrentRange()
-    return selectedAyahs.includes(globalAyahNumber)
+    if (!selectionRange.start || !selectionRange.end) return false
+    
+    const start = Math.min(selectionRange.start, selectionRange.end)
+    const end = Math.max(selectionRange.start, selectionRange.end)
+    return globalAyahNumber >= start && globalAyahNumber <= end
   }
 
   const totalMemorized = Object.keys(memorizedAyahs).filter(k => memorizedAyahs[Number(k)]).length
@@ -282,50 +243,12 @@ export default function Home() {
               Quran Memorization Tracker
             </h1>
             <p className="text-lg sm:text-xl text-secondary-600 max-w-2xl mx-auto mb-6">
-              Track your journey through the Holy Quran. Click on any ayah to mark it as memorized.
+              Click the first ayah, then click the last ayah to select a range for memorization.
             </p>
             
-            <div className="flex flex-wrap justify-center gap-3 mb-6">
-              <button
-                onClick={() => setIsSelecting(!isSelecting)}
-                className={`px-6 py-3 rounded-xl font-medium transition-all duration-200 ${
-                  isSelecting 
-                    ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-medium' 
-                    : 'bg-white text-secondary-700 shadow-soft hover:shadow-medium'
-                }`}
-              >
-                {isSelecting ? 'Selection Mode ON' : 'Enable Multi-Select'}
-              </button>
-              
-              {isSelecting && selectionRange.start !== null && selectionRange.end !== null && (
-                <>
-                  <button
-                    onClick={() => confirmSelection('memorize')}
-                    className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200"
-                  >
-                    Memorize Selected ({getSelectedAyahs().length})
-                  </button>
-                  <button
-                    onClick={() => confirmSelection('unmemorize')}
-                    className="px-6 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200"
-                  >
-                    Unmemorize Selected ({getSelectedAyahs().length})
-                  </button>
-                  <button
-                    onClick={clearSelection}
-                    className="px-6 py-3 bg-white text-secondary-700 rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200"
-                  >
-                    Clear Selection
-                  </button>
-                </>
-              )}
-            </div>
-            
-            {isSelecting && (
+            {selectionRange.start !== null && (
               <div className="text-sm text-secondary-600 mb-4">
-                {selectionRange.start === null 
-                  ? 'Click first ayah to start selection'
-                  : selectionRange.end === null
+                {selectionRange.end === null
                   ? `First ayah selected (${selectionRange.start}). Click second ayah to complete selection.`
                   : `Range selected: ${Math.min(selectionRange.start, selectionRange.end)} - ${Math.max(selectionRange.start, selectionRange.end)} (${getSelectedAyahs().length} ayahs)`
                 }
@@ -386,20 +309,27 @@ export default function Home() {
                       const isMemorized = memorizedAyahs[globalAyahNumber]
                       const isSelected = isAyahSelected(globalAyahNumber)
                       
+                      let cellClass = 'ayah-cell cursor-pointer'
+                      
+                      if (isSelected) {
+                        cellClass += ' ring-2 ring-accent-500 ring-offset-2'
+                        if (isMemorized) {
+                          cellClass += ' bg-accent-600 text-white'
+                        } else {
+                          cellClass += ' bg-accent-100 text-accent-700'
+                        }
+                      } else if (isMemorized) {
+                        cellClass += ' ayah-cell-memorized'
+                      } else {
+                        cellClass += ' ayah-cell-unmemorized'
+                      }
+                      
                       return (
                         <div
                           key={ayahInSurah}
-                          className={`ayah-cell ${
-                            isSelected && isSelecting
-                              ? 'ring-2 ring-accent-500 ring-offset-2 bg-accent-100 text-accent-700'
-                              : isMemorized 
-                              ? 'ayah-cell-memorized' 
-                              : 'ayah-cell-unmemorized'
-                          } ${isSelecting ? 'cursor-crosshair' : 'cursor-pointer'}`}
+                          className={cellClass}
                           title={`${surahIndex + 1}:${ayahInSurah} - Ayah ${globalAyahNumber}${isSelected ? ' (Selected)' : ''}`}
-                          onClick={() => toggleAyah(globalAyahNumber)}
-                          onMouseDown={() => handleMouseDown(globalAyahNumber)}
-                          onMouseEnter={() => handleMouseEnter(globalAyahNumber)}
+                          onClick={() => selectAyah(globalAyahNumber)}
                         >
                           {ayahInSurah}
                         </div>
@@ -412,38 +342,35 @@ export default function Home() {
           ))}
         </div>
 
-        {showConfirmDialog && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 animate-fade-in">
-            <div className="bg-white rounded-2xl shadow-medium p-8 max-w-md w-full animate-scale-in">
-              <h3 className="text-xl font-bold text-secondary-800 mb-4">
-                Confirm {pendingAction === 'memorize' ? 'Memorization' : 'Unmemorization'}
-              </h3>
-              <p className="text-secondary-600 mb-6">
-                Are you sure you want to {pendingAction} {getSelectedAyahs().length} selected ayah(s)?
-                {pendingAction === 'memorize' 
-                  ? ' This will mark them as memorized.' 
-                  : ' This will remove their memorized status.'}
-              </p>
-              <div className="flex gap-3 justify-end">
+        {showFloatingConfirm && (
+          <>
+            <div 
+              className="fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
+              onClick={clearSelection}
+            />
+            <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 animate-slide-up">
+              <div className="bg-white rounded-2xl shadow-medium p-4 flex items-center gap-3">
                 <button
-                  onClick={cancelSelection}
-                  className="px-6 py-3 bg-secondary-100 text-secondary-700 rounded-xl font-medium hover:bg-secondary-200 transition-colors duration-200"
+                  onClick={applyUnmemorize}
+                  className="px-4 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                >
+                  Unmemorize ({getSelectedAyahs().length})
+                </button>
+                <button
+                  onClick={applyMemorize}
+                  className="px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                >
+                  Memorize ({getSelectedAyahs().length})
+                </button>
+                <button
+                  onClick={clearSelection}
+                  className="px-4 py-3 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm"
                 >
                   Cancel
                 </button>
-                <button
-                  onClick={applySelection}
-                  className={`px-6 py-3 rounded-xl font-medium text-white transition-all duration-200 ${
-                    pendingAction === 'memorize'
-                      ? 'bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700'
-                      : 'bg-gradient-to-r from-secondary-500 to-secondary-600 hover:from-secondary-600 hover:to-secondary-700'
-                  }`}
-                >
-                  {pendingAction === 'memorize' ? 'Memorize' : 'Unmemorize'}
-                </button>
               </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>
