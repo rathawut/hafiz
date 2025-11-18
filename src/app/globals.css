@@ -13,18 +13,18 @@
   .ayah-grid {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 0.25rem;
+    gap: 2px;
   }
   
   @media (min-width: 768px) {
     .ayah-grid {
       grid-template-columns: repeat(20, minmax(0, 1fr));
-      gap: 0.5rem;
+      gap: 4px;
     }
   }
   
   .ayah-cell {
-    @apply w-10 h-10 sm:w-10 sm:h-10 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
+    @apply w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
     touch-action: manipulation;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
