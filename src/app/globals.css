@@ -1,3 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .ayah-grid {
+    @apply grid grid-cols-25 gap-1 sm:gap-2;
+  }
+  
+  .ayah-cell {
+    @apply w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-xs font-medium rounded-lg cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95;
+  }
+  
+  .ayah-cell-memorized {
+    @apply bg-gradient-to-br from-primary-500 to-primary-600 text-white shadow-soft hover:from-primary-600 hover:to-primary-700;
+  }
+  
+  .ayah-cell-unmemorized {
+    @apply bg-secondary-100 text-secondary-600 hover:bg-secondary-200 border border-secondary-200;
+  }
+}
