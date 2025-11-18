@@ -51,10 +51,10 @@ function HomePage() {
     }
   }, [])
 
-  
+
   const getSelectedAyahs = useCallback(() => {
     if (!selectionRange.start || !selectionRange.end) return []
-    
+
     const start = Math.min(selectionRange.start, selectionRange.end)
     const end = Math.max(selectionRange.start, selectionRange.end)
     return Array.from({ length: end - start + 1 }, (_, i) => start + i)
@@ -63,7 +63,7 @@ function HomePage() {
   const selectAyah = (globalAyahNumber: number) => {
     // Prevent double taps on mobile
     event?.preventDefault()
-    
+
     if (selectionRange.start === null) {
       // First selection
       setSelectionRange({ start: globalAyahNumber, end: null })
@@ -94,7 +94,7 @@ function HomePage() {
     selectedAyahs.forEach(ayah => {
       updated[ayah] = true
     })
-    
+
     setMemorizedAyahs(updated)
     localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
     setSelectionRange({ start: null, end: null })
@@ -109,7 +109,7 @@ function HomePage() {
     selectedAyahs.forEach(ayah => {
       updated[ayah] = false
     })
-    
+
     setMemorizedAyahs(updated)
     localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
     setSelectionRange({ start: null, end: null })
@@ -123,12 +123,12 @@ function HomePage() {
 
   const isAyahSelected = (globalAyahNumber: number) => {
     if (!selectionRange.start) return false
-    
+
     if (!selectionRange.end) {
       // Only first ayah selected
       return globalAyahNumber === selectionRange.start
     }
-    
+
     // Range selected
     const start = Math.min(selectionRange.start, selectionRange.end)
     const end = Math.max(selectionRange.start, selectionRange.end)
@@ -146,13 +146,13 @@ function HomePage() {
             <div className="flex justify-center mb-4">
               <LanguageSelector />
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600 mb-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600 mb-4" style={{ lineHeight: 1.5 }}>
               {t('title')}
             </h1>
             <p className="text-lg sm:text-xl text-secondary-600 max-w-2xl mx-auto mb-6">
               {t('description')}
             </p>
-            
+
             {selectionRange.start !== null && (
               <div className="text-sm text-secondary-600 mb-4">
                 {selectionRange.end === null
@@ -178,9 +178,9 @@ function HomePage() {
                 <div className="text-sm text-secondary-500">{t('progress')}</div>
               </div>
             </div>
-            
+
             <div className="w-full bg-secondary-200 rounded-full h-3 overflow-hidden">
-              <div 
+              <div
                 className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full transition-all duration-1000 ease-out animate-scale-in"
                 style={{ width: `${progressPercentage}%` }}
               />
@@ -190,8 +190,8 @@ function HomePage() {
 
         <div className="space-y-8" ref={containerRef}>
           {SURAH_DATA.map((surah, surahIndex) => (
-            <div 
-              key={surahIndex} 
+            <div
+              key={surahIndex}
               className="bg-white rounded-xl shadow-soft p-6 hover:shadow-medium transition-shadow duration-300 animate-slide-up"
               style={{ animationDelay: `${surahIndex * 50}ms` }}
             >
@@ -206,7 +206,7 @@ function HomePage() {
                   <div className="h-2 w-2 bg-primary-400 rounded-full animate-pulse" />
                 </div>
               </div>
-              
+
               <div className="space-y-2">
                 {Array.from({ length: Math.ceil(surah.ayahs / columns) }, (_, rowIndex) => (
                   <div key={rowIndex} className="ayah-grid">
@@ -215,9 +215,9 @@ function HomePage() {
                       const globalAyahNumber = getGlobalAyahNumber(surahIndex, ayahInSurah)
                       const isMemorized = memorizedAyahs[globalAyahNumber]
                       const isSelected = isAyahSelected(globalAyahNumber)
-                      
+
                       let cellClass = 'ayah-cell cursor-pointer'
-                      
+
                       if (isSelected) {
                         cellClass += ' ring-2 ring-accent-500 ring-offset-2'
                         if (isMemorized) {
@@ -230,7 +230,7 @@ function HomePage() {
                       } else {
                         cellClass += ' ayah-cell-unmemorized'
                       }
-                      
+
                       return (
                         <div
                           key={ayahInSurah}
@@ -249,38 +249,40 @@ function HomePage() {
           ))}
         </div>
 
-        {showFloatingConfirm && (
-          <>
-            <div 
-              className="fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
-              onClick={clearSelection}
-            />
-            <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 animate-slide-up">
-              <div className="bg-white rounded-2xl shadow-medium p-4 flex items-center gap-3">
-                <button
-                  onClick={applyUnmemorize}
-                  className="px-4 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
-                >
-                  {t('unmemorizeButton')} ({getSelectedAyahs().length})
-                </button>
-                <button
-                  onClick={applyMemorize}
-                  className="px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
-                >
-                  {t('memorizeButton')} ({getSelectedAyahs().length})
-                </button>
-                <button
-                  onClick={clearSelection}
-                  className="px-4 py-3 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm"
-                >
-                  {t('cancelButton')}
-                </button>
+        {
+          showFloatingConfirm && (
+            <>
+              <div
+                className="fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
+                onClick={clearSelection}
+              />
+              <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 animate-slide-up">
+                <div className="bg-white rounded-2xl shadow-medium p-4 flex items-center gap-3">
+                  <button
+                    onClick={applyUnmemorize}
+                    className="px-4 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                  >
+                    {t('unmemorizeButton')} ({getSelectedAyahs().length})
+                  </button>
+                  <button
+                    onClick={applyMemorize}
+                    className="px-4 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-soft hover:shadow-medium transition-all duration-200 text-sm"
+                  >
+                    {t('memorizeButton')} ({getSelectedAyahs().length})
+                  </button>
+                  <button
+                    onClick={clearSelection}
+                    className="px-4 py-3 bg-white text-secondary-700 border border-secondary-200 rounded-xl font-medium hover:bg-secondary-50 transition-all duration-200 text-sm"
+                  >
+                    {t('cancelButton')}
+                  </button>
+                </div>
               </div>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
+            </>
+          )
+        }
+      </div >
+    </div >
   )
 }
 
