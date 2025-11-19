@@ -26,7 +26,12 @@ const translations = {
     memorizeButton: 'Memorize',
     unmemorizeButton: 'Unmemorize',
     cancelButton: 'Cancel',
-    language: 'Language'
+    language: 'Language',
+    signInWithGoogle: 'Sign in with Google',
+    signingIn: 'Signing in...',
+    signOut: 'Sign Out',
+    authRequired: 'Sign in required',
+    authRequiredDescription: 'Please sign in to save and track your memorization progress'
   },
   th: {
     title: 'ฮาฟิซ: เครื่องมือติดตามการท่องจำอัลกุรอาน',
@@ -42,7 +47,12 @@ const translations = {
     memorizeButton: 'ท่องจำ',
     unmemorizeButton: 'ยกเลิกการท่องจำ',
     cancelButton: 'ยกเลิก',
-    language: 'ภาษา'
+    language: 'ภาษา',
+    signInWithGoogle: 'เข้าสู่ระบบด้วย Google',
+    signingIn: 'กำลังเข้าสู่ระบบ...',
+    signOut: 'ออกจากระบบ',
+    authRequired: 'ต้องเข้าสู่ระบบ',
+    authRequiredDescription: 'กรุณาเข้าสู่ระบบเพื่อบันทึกและติดตามความคืบหน้าการท่องจำของคุณ'
   },
   ar: {
     title: 'حافظ: متتبع حفظ القرآن الكريم',
@@ -58,7 +68,12 @@ const translations = {
     memorizeButton: 'حفظ',
     unmemorizeButton: 'إلغاء الحفظ',
     cancelButton: 'إلغاء',
-    language: 'اللغة'
+    language: 'اللغة',
+    signInWithGoogle: 'تسجيل الدخول بواسطة Google',
+    signingIn: 'جاري تسجيل الدخول...',
+    signOut: 'تسجيل الخروج',
+    authRequired: 'مطلوب تسجيل الدخول',
+    authRequiredDescription: 'يرجى تسجيل الدخول لحفظ وتتبع تقدم الحفظ الخاص بك'
   }
 }
 

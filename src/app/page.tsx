@@ -2,16 +2,16 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
+import { AuthProvider, useAuth } from './contexts/AuthContext'
+import { MemorizationProvider, useMemorization } from './contexts/MemorizationContext'
 import { LanguageSelector } from './components/LanguageSelector'
+import { AuthButton } from './components/AuthButton'
 import { SURAH_DATA, getSurahName } from '../data/surahs'
 
 const TOTAL_AYAHS = 6236
 const MOBILE_COLUMNS = 10
 const DESKTOP_COLUMNS = 20
 
-interface MemorizedAyahs {
-  [key: number]: boolean
-}
 
 interface SelectionRange {
   start: number | null
@@ -27,12 +27,13 @@ const getGlobalAyahNumber = (surahIndex: number, ayahInSurah: number) => {
 }
 
 function HomePage() {
-  const [memorizedAyahs, setMemorizedAyahs] = useState<MemorizedAyahs>({})
   const [selectionRange, setSelectionRange] = useState<SelectionRange>({ start: null, end: null })
   const [showFloatingConfirm, setShowFloatingConfirm] = useState(false)
   const [columns, setColumns] = useState(MOBILE_COLUMNS)
   const containerRef = useRef<HTMLDivElement>(null)
   const { t, language } = useLanguage()
+  const { user } = useAuth()
+  const { memorizedAyahs, loading: memorizationLoading, toggleMemorized } = useMemorization()
 
   useEffect(() => {
     const updateColumns = () => {
@@ -44,12 +45,6 @@ function HomePage() {
     return () => window.removeEventListener('resize', updateColumns)
   }, [])
 
-  useEffect(() => {
-    const stored = localStorage.getItem('memorizedAyahs')
-    if (stored) {
-      setMemorizedAyahs(JSON.parse(stored))
-    }
-  }, [])
 
 
   const getSelectedAyahs = useCallback(() => {
@@ -93,32 +88,20 @@ function HomePage() {
     }
   }
 
-  const applyMemorize = () => {
+  const applyMemorize = async () => {
     const selectedAyahs = getSelectedAyahs()
     if (selectedAyahs.length === 0) return
 
-    const updated = { ...memorizedAyahs }
-    selectedAyahs.forEach(ayah => {
-      updated[ayah] = true
-    })
-
-    setMemorizedAyahs(updated)
-    localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
+    await toggleMemorized(selectedAyahs, true)
     setSelectionRange({ start: null, end: null })
     setShowFloatingConfirm(false)
   }
 
-  const applyUnmemorize = () => {
+  const applyUnmemorize = async () => {
     const selectedAyahs = getSelectedAyahs()
     if (selectedAyahs.length === 0) return
 
-    const updated = { ...memorizedAyahs }
-    selectedAyahs.forEach(ayah => {
-      updated[ayah] = false
-    })
-
-    setMemorizedAyahs(updated)
-    localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
+    await toggleMemorized(selectedAyahs, false)
     setSelectionRange({ start: null, end: null })
     setShowFloatingConfirm(false)
   }
@@ -150,8 +133,11 @@ function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <header className="text-center mb-12 animate-fade-in">
           <div className="mb-8">
-            <div className="flex justify-center mb-4">
-              <LanguageSelector />
+            <div className="flex justify-between items-center mb-4">
+              <div className="flex justify-center flex-1">
+                <LanguageSelector />
+              </div>
+              <AuthButton />
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600 mb-4" style={{ lineHeight: 1.5 }}>
               {t('title')}
@@ -295,8 +281,12 @@ function HomePage() {
 
 export default function Home() {
   return (
-    <LanguageProvider>
-      <HomePage />
-    </LanguageProvider>
+    <AuthProvider>
+      <MemorizationProvider>
+        <LanguageProvider>
+          <HomePage />
+        </LanguageProvider>
+      </MemorizationProvider>
+    </AuthProvider>
   )
 }
