@@ -25,16 +25,12 @@ export function MemorizationProvider({ children }: { children: ReactNode }) {
       const { data: { user } } = await supabase.auth.getUser()
       
       if (!user) {
-        // Fallback to localStorage for non-authenticated users
-        const stored = localStorage.getItem('memorizedAyahs')
-        if (stored) {
-          setMemorizedAyahs(JSON.parse(stored))
-        }
+        setMemorizedAyahs({})
         setLoading(false)
         return
       }
 
-      // Load from Supabase for authenticated users
+      // Load from Supabase for authenticated users only
       const { data, error } = await supabase
         .from('memorized_ayahs')
         .select('ayah_number')
@@ -42,11 +38,7 @@ export function MemorizationProvider({ children }: { children: ReactNode }) {
 
       if (error) {
         console.error('Error loading memorized ayahs:', error)
-        // Fallback to localStorage
-        const stored = localStorage.getItem('memorizedAyahs')
-        if (stored) {
-          setMemorizedAyahs(JSON.parse(stored))
-        }
+        setMemorizedAyahs({})
       } else {
         const memorized: MemorizedAyahs = {}
         data.forEach(item => {
@@ -56,11 +48,7 @@ export function MemorizationProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       console.error('Error loading memorized data:', error)
-      // Fallback to localStorage
-      const stored = localStorage.getItem('memorizedAyahs')
-      if (stored) {
-        setMemorizedAyahs(JSON.parse(stored))
-      }
+      setMemorizedAyahs({})
     } finally {
       setLoading(false)
     }
@@ -75,13 +63,6 @@ export function MemorizationProvider({ children }: { children: ReactNode }) {
       const { data: { user } } = await supabase.auth.getUser()
       
       if (!user) {
-        // Use localStorage for non-authenticated users
-        const updated = { ...memorizedAyahs }
-        ayahNumbers.forEach(ayah => {
-          updated[ayah] = memorized
-        })
-        setMemorizedAyahs(updated)
-        localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
         return
       }
 
@@ -123,13 +104,6 @@ export function MemorizationProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       console.error('Error updating memorized ayahs:', error)
-      // Fallback to localStorage
-      const updated = { ...memorizedAyahs }
-      ayahNumbers.forEach(ayah => {
-        updated[ayah] = memorized
-      })
-      setMemorizedAyahs(updated)
-      localStorage.setItem('memorizedAyahs', JSON.stringify(updated))
     }
   }
 

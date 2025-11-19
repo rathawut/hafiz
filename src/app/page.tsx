@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { MemorizationProvider, useMemorization } from './contexts/MemorizationContext'
 import { LanguageSelector } from './components/LanguageSelector'
 import { AuthButton } from './components/AuthButton'
+import { LoginDialog } from './components/LoginDialog'
 import { SURAH_DATA, getSurahName } from '../data/surahs'
 
 const TOTAL_AYAHS = 6236
@@ -29,6 +30,7 @@ const getGlobalAyahNumber = (surahIndex: number, ayahInSurah: number) => {
 function HomePage() {
   const [selectionRange, setSelectionRange] = useState<SelectionRange>({ start: null, end: null })
   const [showFloatingConfirm, setShowFloatingConfirm] = useState(false)
+  const [showLoginDialog, setShowLoginDialog] = useState(false)
   const [columns, setColumns] = useState(MOBILE_COLUMNS)
   const containerRef = useRef<HTMLDivElement>(null)
   const { t, language } = useLanguage()
@@ -56,6 +58,12 @@ function HomePage() {
   }, [selectionRange])
 
   const selectAyah = (globalAyahNumber: number) => {
+    // Show login dialog for unauthenticated users
+    if (!user) {
+      setShowLoginDialog(true)
+      return
+    }
+
     // Prevent double taps on mobile
     event?.preventDefault()
 
@@ -275,6 +283,11 @@ function HomePage() {
           )
         }
       </div >
+      
+      <LoginDialog 
+        isOpen={showLoginDialog}
+        onClose={() => setShowLoginDialog(false)}
+      />
     </div >
   )
 }

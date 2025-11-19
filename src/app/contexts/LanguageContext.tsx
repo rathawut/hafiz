@@ -31,7 +31,10 @@ const translations = {
     signingIn: 'Signing in...',
     signOut: 'Sign Out',
     authRequired: 'Sign in required',
-    authRequiredDescription: 'Please sign in to save and track your memorization progress'
+    authRequiredDescription: 'Please sign in to save and track your memorization progress',
+    signInRequired: 'Sign In Required',
+    signInToTrackMemorization: 'Please sign in to track your Quran memorization progress',
+    cancel: 'Cancel'
   },
   th: {
     title: 'ฮาฟิซ: เครื่องมือติดตามการท่องจำอัลกุรอาน',
@@ -52,7 +55,10 @@ const translations = {
     signingIn: 'กำลังเข้าสู่ระบบ...',
     signOut: 'ออกจากระบบ',
     authRequired: 'ต้องเข้าสู่ระบบ',
-    authRequiredDescription: 'กรุณาเข้าสู่ระบบเพื่อบันทึกและติดตามความคืบหน้าการท่องจำของคุณ'
+    authRequiredDescription: 'กรุณาเข้าสู่ระบบเพื่อบันทึกและติดตามความคืบหน้าการท่องจำของคุณ',
+    signInRequired: 'ต้องเข้าสู่ระบบ',
+    signInToTrackMemorization: 'กรุณาเข้าสู่ระบบเพื่อติดตามความคืบหน้าการท่องจำอัลกุรออนของคุณ',
+    cancel: 'ยกเลิก'
   },
   ar: {
     title: 'حافظ: متتبع حفظ القرآن الكريم',
@@ -73,7 +79,10 @@ const translations = {
     signingIn: 'جاري تسجيل الدخول...',
     signOut: 'تسجيل الخروج',
     authRequired: 'مطلوب تسجيل الدخول',
-    authRequiredDescription: 'يرجى تسجيل الدخول لحفظ وتتبع تقدم الحفظ الخاص بك'
+    authRequiredDescription: 'يرجى تسجيل الدخول لحفظ وتتبع تقدم الحفظ الخاص بك',
+    signInRequired: 'مطلوب تسجيل الدخول',
+    signInToTrackMemorization: 'يرجى تسجيل الدخول لتتبع تقدم حفظ القرآن الكريم الخاص بك',
+    cancel: 'إلغاء'
   }
 }
 
