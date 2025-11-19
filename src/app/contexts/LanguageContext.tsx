@@ -89,7 +89,7 @@ const translations = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en')
+  const [language, setLanguageState] = useState<Language>('th')
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('quran-language') as Language
